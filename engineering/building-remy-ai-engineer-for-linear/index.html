@@ -1,0 +1,323 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Paul Heasley">
+  
+
+  <title>Building Remy, RateMyAgent’s AI engineer for Linear | phdesign</title>
+  <meta name="description" content="Remy is an AI engineer that lives inside Linear. You delegate an issue to it, or mention it in a comment, and it picks the work up, posts its plan on the iss...">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="canonical" href="http://phdesign.com.au/engineering/building-remy-ai-engineer-for-linear/">
+  <link rel="alternate" type="application/rss+xml" title="phdesign" href="/feed.xml">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MTPZZRZTVF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MTPZZRZTVF');
+</script>
+
+
+  
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+
+  <body class="post">
+
+    <div class="header-background-image"></div>
+    <header role="banner">
+      <div class="header-top">
+        
+<nav class="navbar navbar-default">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/" title="phdesign homepage">ph<span class="brand-muted">design</span></a>
+    </div><!-- end .navbar-header -->
+
+    <div class="collapse navbar-collapse" id="navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="/">Home <span class="sr-only">(current)</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Blog <span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            
+              <li><a href="/engineering">engineering</a></li>
+            
+              <li><a href="/general">general</a></li>
+            
+              <li><a href="/woodworking">woodworking</a></li>
+            
+              <li><a href="/infosec">infosec</a></li>
+            
+              <li><a href="/leadership">leadership</a></li>
+            
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Projects <span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/album-rsync">album-rsync</a></li>
+            <li><a href="/npptoolbucket">NppToolBucket</a></li>
+            <li><a href="/betternote">BetterNote</a></li>
+            <li><a href="/phreplace">phReplace</a></li>
+          </ul>
+        </li>
+        <li><a href="/presentations">Presentations</a></li>
+        <li><a href="/contact">Contact me</a></li>
+      </ul>
+
+    </div><!-- end .navbar-collapse -->
+  </div><!-- end .container -->
+</nav>
+
+      </div><!-- end .header-top -->
+
+      
+
+    </header>
+    <main class="content" aria-label="Content">
+  	  <article>
+  <div class="container">
+
+    <div class="date-stamp">
+      <div class="month">Dec</div>
+      <div class="day">09</div>
+    </div><!-- end .date-stamp -->
+
+    <h2 class="post-header">Building Remy, RateMyAgent’s AI engineer for Linear</h2>
+
+    <div class="meta-label">
+      posted on <span class="meta-value muted">09 December 2026</span>
+      
+        in <span class="meta-value"><a href="/engineering">engineering</a></span>
+      
+    </div><!-- end .meta-label -->
+    <br />
+
+    
+    
+    
+    
+
+    <p>Remy is an AI engineer that lives inside Linear. You delegate an issue to it, or mention it in a comment, and it picks the work up, posts its plan on the issue, builds the change, opens a pull request and tells you what the run cost. It runs on your machine using your Claude subscription, skills and connectors, or you run it in a cloud container.</p>
+
+<p>It took eleven days to go from idea to a working cloud deployment. Over that time 53 pull requests merged, adding about 52,000 lines and around 1,500 tests. Agents wrote 51 of the 53 commits. For the first five days the code was written by agents on another platform, and after that most of the work was done by Remy itself, picking issues off its own Linear backlog.</p>
+
+<!--more-->
+
+<p><img src="/assets/img/blog/building-remy-ai-engineer-for-linear/delegate-to-remy.png" alt="Delegate an issue, and Remy's plan and progress appear on the issue itself." /></p>
+
+<h2 id="where-we-started">Where we started</h2>
+
+<p>At RateMyAgent we’d spent about six months working out how we build software with AI before Remy existed. Remy didn’t replace any of that, instead it’s the orchestrator that ties it together.</p>
+
+<p>We started with a few agent instructions and skills for Claude Code and over time those grew into a library of nearly 30 skills covering implementation, testing, review and working with our issue tracker. The core was <code class="highlighter-rouge">process-issue</code>: take an issue, work out what it actually asks for, build it in a separate git worktree, verify the changes and open a pull request.</p>
+
+<p>The skills were useful, but engineers still had to know which ones to use and when, so everyone used them a little differently. We added an SDLC entry point, modelled on Superpowers, that routes a request to the right workflow, and a <code class="highlighter-rouge">process-feature</code> skill for turning a larger idea into a brief, requirements, architecture and implementation stories.</p>
+
+<p>Those documents raised the question of where the thinking lived, as prompts, designs and half-finished plans were scattered across people’s machines. We created a shared GitHub repository for that work and told agents to commit to it often. Those artefacts hold decisions the next engineer, or the next agent, needs to understand, so they should outlive the terminal session that produced them.</p>
+
+<p>Then there was the sheer number of sessions we were working on at once. With agents now doing the work the real productivity comes from multitasking with many agents in parallel. Session managers like herdr helped wrangle the growing collection of Claude windows, but I still couldn’t pick up a conversation away from my desk, or see what was happening and steer it without hunting for the right terminal tab.</p>
+
+<p>Finally, inspired by Google’s Jules, we built a dispatcher. Send it a prompt from a web page and it spins up a container in our AWS account, sets up connectors, skills and repos, runs Claude on our own subscription and saves the session to S3 so it can be resumed later. It worked, but you had to run its web UI locally to use it, and people found that awkward.</p>
+
+<h2 id="why-a-linear-agent">Why a Linear agent</h2>
+
+<p>The missing piece came from <a href="https://multica.ai">Multica</a>, which combines an issue tracker with agents that run on your own machine. I liked being able to talk to an agent from anywhere while it worked on my laptop with my own setup. Then I invited our IT admin into my workspace, and the first thing he did was ask the agents to run shell commands on my machine and tried to change my browser’s home page. We quickly realised Multica isn’t the right tool for us. By default, anyone in the workspace can use anyone else’s runner. It can be locked down (e.g. using runners inside virtual machines), but I don’t want to be constantly fighting an open security model, and its issue tracker functionality is well behind Linear, which we already use and like.</p>
+
+<p><a href="https://linear.app/">Linear</a> is the issue tracker our engineering teams work in, and it has a well thought-out platform for agents. You delegate an issue to an agent or mention it in a comment, just as you would a teammate, and its plan and progress appear on the issue. We could have used Linear’s own AI, or one of the hosted coding agents it integrates with, but they are all usage based billing, and the customisation with skills and connectors is limited to the Linear ecosystem. We wanted to run on the Claude subscriptions our engineers already have, using our own skills and connectors.</p>
+
+<p>So Remy is a custom Linear agent that runs on your machine, and it’s closed by default. Only you can direct agents on your machine.</p>
+
+<h2 id="goals">Goals</h2>
+
+<p>I wanted four things from Remy:</p>
+
+<ul>
+  <li><strong>Standardised AI engineering.</strong> Every run uses our own Claude Code plugins and skills, so the process is the same each time rather than each engineer having a personal setup, encouraging engineers to commit changes back to our shared skills, while still allowing some room for experimentation and customisation.</li>
+  <li><strong>Transparent work.</strong> Each run shows on its issue who started it, which prompt and skills it used, its progress, the PR it opened and what it cost. If someone is away, anyone can pick up where they left off.</li>
+  <li><strong>Prompts as a company asset.</strong> Prompts and prompt contracts are stored, versioned, reviewable and linked to the outcomes they produced, alongside the documents in our shared repository.</li>
+  <li><strong>Low AI cost.</strong> Runs use the Claude seat each engineer already has, not per-token API billing or a tracker’s AI credits.</li>
+</ul>
+
+<p>At the outset I defined four security principles that the solution had to adhere to:</p>
+
+<ol>
+  <li>Nobody can cause code to run on another person’s machine. A run starts only when the machine’s owner delegates an issue to Remy or mentions it.</li>
+  <li>The runner makes outbound connections only, with no open port and no relay that accepts remote commands.</li>
+  <li>Credentials (the Claude login, GitHub and Linear tokens) stay on the owner’s machine, scoped to that person.</li>
+  <li>Linear and GitHub permissions still decide what can be read, changed and merged.</li>
+</ol>
+
+<h2 id="how-it-works">How it works</h2>
+
+<p><img src="/assets/img/blog/building-remy-ai-engineer-for-linear/remy-architecture.png" alt="Runners only ever connect out. The gateway is the only thing holding Linear's app token." /></p>
+
+<p>Linear’s agent platform assumes your agent is a hosted service: it expects an answer to a webhook within five seconds and an acknowledgement within ten, and it gives your app one token that can act across the whole workspace. A laptop that sleeps, sits behind a VPN and shouldn’t hold a workspace-wide token doesn’t fit that model at all.</p>
+
+<p>So Remy has three parts.</p>
+
+<p><strong>The gateway</strong> is a small serverless service in AWS: Lambda functions behind an HTTP API and a WebSocket API, a DynamoDB table and Secrets Manager. It holds Linear’s token, so it can meet Linear’s deadlines while every laptop is asleep.</p>
+
+<ul>
+  <li>It receives Linear’s webhooks, acknowledges them within the deadline and queues each session for the person who started it.</li>
+  <li>It pushes new work to that person’s runner over a WebSocket.</li>
+  <li>It acts as a write proxy: when a runner wants to post to Linear, the gateway checks the runner’s owner owns that session, then posts as the app.</li>
+  <li>Scheduled jobs catch up on any webhooks it missed and refresh tokens before they expire.</li>
+</ul>
+
+<p><strong>The runner</strong>, <code class="highlighter-rouge">remy</code>, is a .NET command-line tool that runs on the engineer’s own machine.</p>
+
+<ul>
+  <li>It signs in through Linear as its owner and listens for that owner’s sessions only.</li>
+  <li>Before acting on a session, it re-checks with Linear that its owner really started it, so even a compromised gateway can’t make a runner work on an issue its owner didn’t delegate.</li>
+  <li>It runs Claude Code headless, under the owner’s own login, permission allowlist and Claude seat. There’s nothing particularly tying Remy to Claude, we could as easily run Codex, but we’ve settled on Claude for now.</li>
+  <li>It streams the plan, steps, PR link, tokens and cost back to the issue.</li>
+</ul>
+
+<p>If someone else replies in your session, Remy tells them “You’re not the owner. I can’t talk to you.” That isn’t the agent deciding to be careful, it’s a hard stop in the code.</p>
+
+<p><strong>Remy Cloud</strong> is a second Linear app for when you’d rather your laptop wasn’t involved. Delegate to <em>Remy</em> and the work runs on your machine; delegate to <em>Remy Cloud</em> and the gateway launches an AWS Fargate container for that one session. It runs the same runner, so the logic is shared wherever the work happens.</p>
+
+<ul>
+  <li>The container loads the person’s credentials from their own Secrets Manager document when it starts, so no credential ever travels in the launch request or the environment.</li>
+  <li>When the session goes quiet for ten minutes, the container saves its state to S3 and exits.</li>
+  <li>If you reply on the issue later, a fresh container restores that state and carries on.</li>
+</ul>
+
+<p>Restoring was the hard part, because agents aren’t consistent about where they work. One session cloned its repository outside the folder that gets saved, so a restart would have come back without it. The fix was to tell our skills exactly which working folder to use and to put every clone inside it.</p>
+
+<p>The runner defines run profiles which are a skill or default prompt for the session. Delegating an issue to Remy runs our SDLC skill to start work on it. Mentioning Remy in a comment runs a plain session with no skill, so you can use it on someone else’s issue (e.g. to run your own code review) or start a fresh session with clean context on your own issue.</p>
+
+<p>There’s no always-on server and nothing shared between sessions. And because it all happens in Linear, I can delegate an issue from my phone, read the plan and steer the run with a reply, wherever I am.</p>
+
+<p><img src="/assets/img/blog/building-remy-ai-engineer-for-linear/remy-runner-in-terminal.png" alt="Remy runner in a terminal, signed in and picking up a session" /></p>
+
+<h2 id="how-i-used-ai">How I used AI</h2>
+
+<p>I didn’t type much code. I acted as product owner, architect and reviewer, deciding, reviewing and unblocking while agents did the rest. Claude Code running Claude Opus wrote the code, the tests and the PR descriptions, always through our own skills rather than free-form prompting. GitHub Copilot and a second engineer reviewed every PR, and the agent answered every review comment, either fixing the code or explaining why not.</p>
+
+<p>As soon as the local runner worked, I opened a Linear project for Remy and started delegating Remy’s own issues to it. From then on, every new release was tested on real work within hours.”</p>
+
+<p>Almost all of my directing happened in Linear comments, which turned out to be a good place for it because every decision sits on the issue it affected.</p>
+
+<p><img src="/assets/img/blog/building-remy-ai-engineer-for-linear/steering-remy-session.png" alt="Remy comment thread on a Linear issue, where I steer the run with a follow-up comment" /></p>
+
+<h3 id="planning-a-feature-with-agents">Planning a feature with agents</h3>
+
+<p>Remy Cloud is the best example of the process. I wrote one card, “Run Remy in the Cloud”, and ran it through our planning skills, approving each stage before the next one started. The agent asked me questions for the product brief, listed the gaps in the requirements for me to answer, and proposed five architectures. I chose one container per session, with state snapshots in S3. It then generated 16 sized stories with a map of which depended on which, and a separate pass checked the stories against each other, adding a missing dependency and removing eight overlapping links.</p>
+
+<p>One card became 16 ready-to-build stories in an afternoon, for about US$14 of tokens (at API prices). I put each dependency tier in its own milestone, so the board showed exactly which stories could run in parallel, and all five stories in the first tier were built side by side.</p>
+
+<p><img src="/assets/img/blog/building-remy-ai-engineer-for-linear/remy-cloud-milestones.png" alt="Remy Cloud milestones in Linear, from Groundwork to End-to-end check" /></p>
+
+<h2 id="what-it-costs-to-run">What it costs to run</h2>
+
+<p>Hosting is cheap: about US$31 a month, going by the first real week of AWS bills. Most of that was the Lambda serving runners’ long polls, and switching to a WebSocket push cut each runner’s cost from about US$11.50 a month to about US$0.20.</p>
+
+<p>The AI cost is mostly already paid for, because runs use each engineer’s existing Claude seat. Each issue shows what its run would have cost at API prices, and across the project that came to roughly US$715. That figure is notional though when using Claude subscriptions. Heaven help us when Anthropic removes subsidised subscriptions, by that time we’ll already be addicts who’ve forgotten how to code.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>Next I’m folding the container dispatcher into the main repository, confirming Remy picks up recurring scheduled issues, and automating runner updates in the cloud, which is still a manual chain of six steps.</p>
+
+<p>Working issue by issue is slow, and dependencies between issues often stop them running in parallel. We need a better way to orchestrate work over many issues, like a loop, which I’m envisaging as a separate Remy website where you can chat and visualise issue flows. Multica goes a different way, rather than orchestration it defines triggers. When one issue changes status that can trigger other issues to start work.</p>
+
+<p>The bigger lesson for me was is in how it was built, one engineer can now build a system this size quickly when the agents work inside a gated process. Upfront design and scoping first, approve each stage, check the premise before building, and stop for a human before anything is closed. Remy, which runs that process, was mostly built by that process.</p>
+
+<p>If your team works in a tracker and already pays for AI seats, the pieces are all there: the tracker’s agent API, a small serverless gateway, a CLI on each engineer’s machine and a set of skills that encode how you want work done.</p>
+
+
+    <ul class="post-tags">
+      
+        <li><a href="/tag/ai" title="View posts tagged with ai">#ai</a></li>
+      
+        <li><a href="/tag/learning" title="View posts tagged with learning">#learning</a></li>
+      
+    </ul>
+
+  </div><!-- end .container -->
+</article>
+
+<div class="stripe">
+  <div class="container">
+
+    <nav class="row pager">
+      <div class="previous col-xs-6 col-sm-4">
+        
+          <div class="meta-label"><a href="/general/generosity-fairness-self-interest/"><span aria-hidden="true">&laquo;</span> Previous post</a></div>
+          <div class="meta-value"><a href="/general/generosity-fairness-self-interest/">Generosity, Fairness, and Self-Interest</a></div>
+        
+      </div>
+      <div class="next col-xs-6 col-sm-4 col-sm-offset-4">
+        
+      </div>
+    </nav><!-- end .post_nav -->
+
+  </div><!-- end .container -->
+</div><!-- end .stripe -->
+
+    </main><!-- end .content -->
+
+    
+<footer role="contentinfo">
+  <div class="container">
+
+    <ul class="social-icons">
+      <li><a href="https://twitter.com/pheasley" title="Follow me on Twitter"><i class="fa fa-twitter"></i></a></li>
+      <li><a href="https://github.com/phdesign" title="See my code on GitHub"><i class="fa fa-github"></i></a></li>
+      <li><a href="https://au.linkedin.com/in/pheasley" title="Connect with me on LinkedIn"><i class="fa fa-linkedin"></i></a></li>
+      <li><a href="https://www.pinterest.com/paulheasley/" title="Follow me on Pinterest"><i class="fa fa-pinterest"></i></a></li>
+      <li><a href="https://instagram.com/phdesign/" title="Me on Instagram"><i class="fa fa-instagram"></i></a></li>
+    </ul>
+
+    <p class="footer-copyright">
+      &copy; 2015 Paul Heasley. All rights reserved. <br>
+      Based on a <a href="http://guuthemes.com/" title="Much of the design of this site was based on a GuuThemes theme, big credit to their team for their beautiful art and clean code">GuuTheme</a>.
+    </p>
+
+  </div><!-- end .container -->
+</footer>
+
+    
+<!-- JS (Javascript Files)
+================================================== -->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/assets/js/main.js"></script>
+
+  </body>
+
+</html>
