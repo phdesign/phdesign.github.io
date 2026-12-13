@@ -245,7 +245,7 @@
 
 <h2 id="what-it-costs-to-run">What it costs to run</h2>
 
-<p>Hosting is cheap: about US$31 a month, going by the first real week of AWS bills. Most of that was the Lambda serving runners’ long polls, and switching to a WebSocket push cut each runner’s cost from about US$11.50 a month to about US$0.20.</p>
+<p>Hosting is cheap, about US$20 a month for Remy’s core infrastructure. Most of that is the Lambda serving runners’ long polls, and switching to a WebSocket push cut each runner’s cost from about US$11.50 a month to about US$0.20. Remy Cloud costs more based on usage as we’re spinning up compute containers on demand, right now that’s about US$180 a month for the whole engineering team, which is still less than the cost of a Claude subscription.</p>
 
 <p>The AI cost is mostly already paid for, because runs use each engineer’s existing Claude seat. Each issue shows what its run would have cost at API prices, and across the project that came to roughly US$715. That figure is notional though when using Claude subscriptions. Heaven help us when Anthropic removes subsidised subscriptions, by that time we’ll already be addicts who’ve forgotten how to code.</p>
 
